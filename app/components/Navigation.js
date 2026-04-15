@@ -15,21 +15,15 @@ export default function Navigation() {
     <nav className="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm" aria-label="Navigation principale">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Logo */}
           <div className="flex-shrink-0">
             <a href="#" className="text-2xl font-bold text-black tracking-tight" aria-label="Photo.Pro — Accueil">
               PHOTO<span className="text-gray-400">.</span>PRO
             </a>
           </div>
 
-          {/* Menu Desktop */}
           <div className="hidden md:flex items-center gap-8">
             {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-gray-700 hover:text-black transition-colors font-medium text-sm"
-              >
+              <a key={link.href} href={link.href} className="text-gray-700 hover:text-black transition-colors font-medium text-sm">
                 {link.label}
               </a>
             ))}
@@ -38,7 +32,6 @@ export default function Navigation() {
             </a>
           </div>
 
-          {/* Menu Mobile Toggle */}
           <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -52,20 +45,10 @@ export default function Navigation() {
           </div>
         </div>
 
-        {/* Menu Mobile */}
-        <div
-          id="mobile-menu"
-          className={`md:hidden pb-4 ${isOpen ? "block" : "hidden"}`}
-          aria-hidden={!isOpen}
-        >
+        <div id="mobile-menu" className={`md:hidden pb-4 ${isOpen ? "block" : "hidden"}`} aria-hidden={!isOpen}>
           <div className="space-y-2">
             {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="block px-3 py-2 text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors"
-                onClick={() => setIsOpen(false)}
-              >
+              <a key={link.href} href={link.href} className="block px-3 py-2 text-gray-700 hover:text-black hover:bg-gray-50 rounded-lg transition-colors" onClick={() => setIsOpen(false)}>
                 {link.label}
               </a>
             ))}

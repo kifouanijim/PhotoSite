@@ -34,6 +34,13 @@ export const services = [
   }
 ];
 
+export const galleryCategories = [
+  { id: "all", label: "Tous", value: "all" },
+  { id: "wedding", label: "Mariage", value: "wedding" },
+  { id: "personal", label: "Shooting Perso", value: "personal" },
+  { id: "event", label: "Événement", value: "event" }
+];
+
 // Montants d'acompte par type de séance (en centimes pour Stripe)
 export const depositAmounts = {
   wedding:  { amount: 10000, label: "100 €", description: "Acompte mariage (tarif total : 350 €)" },
@@ -45,13 +52,6 @@ export const depositAmounts = {
 export const timeSlots = [
   "09:00", "10:00", "11:00", "12:00",
   "14:00", "15:00", "16:00", "17:00", "18:00",
-];
-
-export const galleryCategories = [
-  { id: "all", label: "Tous", value: "all" },
-  { id: "wedding", label: "Mariage", value: "wedding" },
-  { id: "personal", label: "Shooting Perso", value: "personal" },
-  { id: "event", label: "Événement", value: "event" }
 ];
 
 // Données des cartes services (section Services)

@@ -15,7 +15,6 @@ export default function Gallery() {
   return (
     <section id="galerie" className="w-full py-20 bg-white" aria-labelledby="gallery-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="text-center mb-16">
           <h2 id="gallery-heading" className="text-4xl md:text-5xl font-bold text-black mb-4 tracking-tight">
             Notre Galerie
@@ -25,7 +24,6 @@ export default function Gallery() {
           </p>
         </div>
 
-        {/* Filter Buttons */}
         <div className="flex flex-wrap justify-center gap-4 mb-16" role="group" aria-label="Filtrer par catégorie">
           {galleryCategories.map((category) => (
             <button
@@ -43,7 +41,6 @@ export default function Gallery() {
           ))}
         </div>
 
-        {/* Gallery Grid */}
         {filteredServices.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredServices.map((service) => (
@@ -53,17 +50,13 @@ export default function Gallery() {
                 className="group cursor-pointer overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
                 aria-label={`Voir la galerie ${service.title}`}
               >
-                {/* Image Container */}
                 <div className="relative h-64 md:h-72 bg-gradient-to-br from-gray-300 to-gray-400 overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6 z-10">
                     <div>
-                      <h3 className="text-white font-bold text-lg mb-1">
-                        {service.title}
-                      </h3>
+                      <h3 className="text-white font-bold text-lg mb-1">{service.title}</h3>
                       <p className="text-gray-200 text-sm">{service.description}</p>
                     </div>
                   </div>
-
                   {service.image ? (
                     <Image
                       src={service.image}
@@ -79,15 +72,9 @@ export default function Gallery() {
                     </div>
                   )}
                 </div>
-
-                {/* Card content */}
                 <div className="p-6 bg-white">
-                  <h3 className="text-lg font-semibold text-black mb-2 group-hover:text-gray-700 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm mb-4">
-                    {service.description}
-                  </p>
+                  <h3 className="text-lg font-semibold text-black mb-2 group-hover:text-gray-700 transition-colors">{service.title}</h3>
+                  <p className="text-gray-600 text-sm mb-4">{service.description}</p>
                   <span className="block w-full text-center bg-gray-100 text-black py-2 rounded-lg font-medium group-hover:bg-black group-hover:text-white transition-colors">
                     Voir Plus
                   </span>
@@ -96,15 +83,10 @@ export default function Gallery() {
             ))}
           </div>
         ) : (
-          /* Empty state */
           <div className="text-center py-20 flex flex-col items-center gap-4">
             <span className="text-6xl opacity-30" aria-hidden="true">🔍</span>
-            <p className="text-gray-700 text-xl font-medium">
-              Aucune photo dans cette catégorie
-            </p>
-            <p className="text-gray-500 text-base">
-              Essayez un autre filtre ou revenez plus tard.
-            </p>
+            <p className="text-gray-700 text-xl font-medium">Aucune photo dans cette catégorie</p>
+            <p className="text-gray-500 text-base">Essayez un autre filtre ou revenez plus tard.</p>
             <button
               onClick={() => setActiveCategory("all")}
               className="mt-2 px-6 py-2 bg-black text-white rounded-full font-medium hover:bg-gray-800 transition-colors"
