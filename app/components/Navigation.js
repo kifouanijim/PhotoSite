@@ -7,8 +7,9 @@ export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   const links = [
-    { href: "#galerie", label: "Galerie" },
-    { href: "#services", label: "Services" }
+    { href: "#galerie",  label: "Galerie" },
+    { href: "#services", label: "Services" },
+    { href: "#forfaits", label: "Forfaits" },
   ];
 
   return (

@@ -13,27 +13,30 @@ export default function Gallery() {
   );
 
   return (
-    <section id="galerie" className="w-full py-20 bg-white" aria-labelledby="gallery-heading">
+    <section id="galerie" className="w-full py-24 bg-white" aria-labelledby="gallery-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-14">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-gray-100 text-gray-500 text-xs font-semibold tracking-widest uppercase mb-4">
+            Portfolio
+          </span>
           <h2 id="gallery-heading" className="text-4xl md:text-5xl font-bold text-black mb-4 tracking-tight">
             Notre Galerie
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Explorez nos meilleures réalisations et découvrez le style unique de notre photographie
+          <p className="text-lg text-gray-500 max-w-xl mx-auto">
+            Explorez nos réalisations et découvrez l&apos;univers visuel de Photo.Pro
           </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-4 mb-16" role="group" aria-label="Filtrer par catégorie">
+        <div className="flex flex-wrap justify-center gap-2 mb-12" role="group" aria-label="Filtrer par catégorie">
           {galleryCategories.map((category) => (
             <button
               key={category.id}
               onClick={() => setActiveCategory(category.value)}
               aria-pressed={activeCategory === category.value}
-              className={`px-6 py-3 rounded-full font-medium transition-all duration-300 ${
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                 activeCategory === category.value
-                  ? "bg-black text-white shadow-lg scale-105"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  ? "bg-black text-white shadow-md"
+                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
               {category.label}
@@ -42,20 +45,19 @@ export default function Gallery() {
         </div>
 
         {filteredServices.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
             {filteredServices.map((service) => (
               <Link
                 key={service.id}
                 href={`/galerie/${service.slug}`}
-                className="group cursor-pointer overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+                className="group cursor-pointer overflow-hidden rounded-2xl border border-gray-100 hover:border-gray-300 shadow-sm hover:shadow-xl transition-all duration-300"
                 aria-label={`Voir la galerie ${service.title}`}
               >
-                <div className="relative h-64 md:h-72 bg-gradient-to-br from-gray-300 to-gray-400 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6 z-10">
-                    <div>
-                      <h3 className="text-white font-bold text-lg mb-1">{service.title}</h3>
-                      <p className="text-gray-200 text-sm">{service.description}</p>
-                    </div>
+                <div className="relative h-64 md:h-72 overflow-hidden bg-gray-100">
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 z-10 flex items-end p-6">
+                    <span className="text-white font-semibold text-sm opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                      Voir Plus →
+                    </span>
                   </div>
                   {service.image ? (
                     <Image
@@ -63,33 +65,29 @@ export default function Gallery() {
                       alt={`Photographie ${service.title} — Photo.Pro`}
                       fill
                       loading="lazy"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, 50vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-200 to-gray-300">
-                      <span className="text-5xl opacity-40" aria-hidden="true">📸</span>
+                    <div className="absolute inset-0 flex items-center justify-center bg-gray-200">
+                      <span className="text-5xl opacity-30" aria-hidden="true">📸</span>
                     </div>
                   )}
                 </div>
-                <div className="p-6 bg-white">
-                  <h3 className="text-lg font-semibold text-black mb-2 group-hover:text-gray-700 transition-colors">{service.title}</h3>
-                  <p className="text-gray-600 text-sm mb-4">{service.description}</p>
-                  <span className="block w-full text-center bg-gray-100 text-black py-2 rounded-lg font-medium group-hover:bg-black group-hover:text-white transition-colors">
-                    Voir Plus
-                  </span>
+                <div className="p-5 bg-white">
+                  <h3 className="text-base font-semibold text-black mb-1">{service.title}</h3>
+                  <p className="text-gray-500 text-sm leading-snug">{service.description}</p>
                 </div>
               </Link>
             ))}
           </div>
         ) : (
           <div className="text-center py-20 flex flex-col items-center gap-4">
-            <span className="text-6xl opacity-30" aria-hidden="true">🔍</span>
-            <p className="text-gray-700 text-xl font-medium">Aucune photo dans cette catégorie</p>
-            <p className="text-gray-500 text-base">Essayez un autre filtre ou revenez plus tard.</p>
+            <span className="text-5xl opacity-20" aria-hidden="true">🔍</span>
+            <p className="text-gray-600 text-lg font-medium">Aucune photo dans cette catégorie</p>
             <button
               onClick={() => setActiveCategory("all")}
-              className="mt-2 px-6 py-2 bg-black text-white rounded-full font-medium hover:bg-gray-800 transition-colors"
+              className="mt-2 px-6 py-2 bg-black text-white rounded-full text-sm font-medium hover:bg-gray-900 transition-colors"
             >
               Voir toutes les photos
             </button>

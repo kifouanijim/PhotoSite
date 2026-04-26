@@ -1,9 +1,11 @@
 import nodemailer from "nodemailer";
 
 const sessionTypeLabels = {
-  wedding: "Mariage",
-  personal: "Portrait Perso",
-  event: "Événement Social",
+  wedding:   "Mariage",
+  personal:  "Portrait Perso",
+  boost:     'Forfait "Boost" — 2 séances/mois',
+  influence: 'Forfait "Influence" — 4 séances/mois',
+  expert:    'Forfait "Expert" — 8h/mois',
 };
 
 function formatDate(dateStr) {

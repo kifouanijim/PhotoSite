@@ -2,7 +2,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a0a0a;
 }
 
 @theme inline {
@@ -12,24 +12,20 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 html {
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
 }
 
-/* Skip navigation link for accessibility */
+/* Skip navigation */
 .skip-nav {
   position: absolute;
   top: -100%;
@@ -43,13 +39,17 @@ body {
   text-decoration: none;
   transition: top 0.2s;
 }
+.skip-nav:focus { top: 0; }
 
-.skip-nav:focus {
-  top: 0;
-}
-
-/* Focus visible styles for keyboard navigation */
+/* Focus */
 :focus-visible {
   outline: 2px solid #000;
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
+
+/* Smooth image rendering */
+img { image-rendering: -webkit-optimize-contrast; }
+
+/* Section transitions */
+section { position: relative; }

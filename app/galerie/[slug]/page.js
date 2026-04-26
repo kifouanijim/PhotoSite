@@ -94,16 +94,24 @@ export default async function GalerieDetailPage({ params }) {
         </div>
 
         <article className="bg-white border border-gray-200 rounded-xl p-6 md:p-8">
-          <h2 className="text-2xl font-semibold text-black mb-3">Description</h2>
-          <p className="text-gray-700 leading-relaxed">
-            {service.detailDescription || service.description}
-          </p>
+          <h2 className="text-2xl font-semibold text-black mb-4">Description</h2>
+          <div className="text-gray-700 leading-relaxed space-y-3">
+            {(service.detailDescription || service.description)
+              .split("\n")
+              .map((line, i) =>
+                line.trim() === "" ? null : (
+                  <p key={i} className={line.startsWith("·") ? "pl-4 text-gray-600" : ""}>
+                    {line}
+                  </p>
+                )
+              )}
+          </div>
         </article>
 
         <div className="mt-10 text-center">
           <a
-            href="/#contact"
-            className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-900 transition-colors"
+            href={`/?type=${service.category}#contact`}
+            className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-900 transition-colors"
           >
             Réserver ce type de séance
             <span aria-hidden="true">→</span>
